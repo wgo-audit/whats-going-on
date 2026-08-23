@@ -193,10 +193,7 @@ If unknown: Draw the edge/node as unknown and link its closure route.
 State which of implementation, history/rationale, observed operation, ownership/approval, cost/commercial, or specialist evidence supports the view.
 
 ## Diagram
-For a horizontally arranged flow, use a top-to-bottom outer graph with compact
-left-to-right stage subgraphs and connect the stage boundaries. If exact
-cross-stage node links are material, use a plain top-to-bottom graph instead.
-Do not use a bare `flowchart LR` or `useMaxWidth: false`.
+Follow the shared diagram-layout rule in `../common/reviewer-audit.md`.
 
 ```mermaid
 flowchart TB

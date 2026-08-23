@@ -42,12 +42,11 @@ or ownership handoff. Missing live evidence is not a reason to omit it: show
 the unknown boundary. Only a named diagram whose trigger explicitly requires
 live evidence remains blocked without that evidence.
 
-For a horizontally arranged flow, use `flowchart TB` for the outer graph and
-compact `direction LR` stage subgraphs. Connect stage boundaries, rather than
-a node inside one stage directly to a node outside it, so Mermaid preserves the
-stage direction. When exact cross-stage node links matter, use a plain
-`flowchart TB`; never use a bare `flowchart LR` or `useMaxWidth: false` to make
-a wide diagram fit.
+Use `flowchart TB` as the outer layout; never use a bare `flowchart LR` or
+`useMaxWidth: false`. A `direction LR` group may contain no more than seven
+nodes; split longer flows into named groups stacked by TB. When exact edges
+cross several groups or trust boundaries, split the view into vertical panels
+instead of one canvas.
 
 ## Evidence And Questions
 

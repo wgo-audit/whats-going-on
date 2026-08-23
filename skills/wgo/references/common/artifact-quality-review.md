@@ -40,7 +40,7 @@ it when a diagram would more clearly show a material flow, dependency,
 handoff, boundary, or state transition. The reviewer revises once from the
 feedback; do not create a review record.
 
-For a horizontal flow, reject a bare left-to-right chain or a layout that relies
-on viewport shrinking. Require compact left-to-right stages in a top-to-bottom
-graph with boundary connections, or a plain top-to-bottom graph when exact
-cross-stage node links are material.
+Reject a canvas-level left-to-right flow or viewport shrinking. A top-to-bottom
+outer graph may use named `direction LR` groups of no more than seven nodes;
+longer flows must become groups stacked by TB. When exact edges cross several
+groups or trust boundaries, require vertical panels instead of one canvas.

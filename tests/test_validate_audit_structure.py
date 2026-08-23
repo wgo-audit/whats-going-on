@@ -639,6 +639,55 @@ class ValidateAuditStructureTests(unittest.TestCase):
         result = validator.validate(self.root)
         self.assertEqual([], result.errors)
 
+    def test_mermaid_rejects_bare_left_to_right_canvas(self) -> None:
+        self.write(
+            "controls/flow.md",
+            "# Flow\n\n```mermaid\nflowchart LR\n  A --> B\n```\n",
+        )
+
+        errors = validator.validate(self.root).errors
+
+        self.assertTrue(any("bare left-to-right canvas" in error for error in errors))
+
+    def test_mermaid_allows_stacked_vertical_panels(self) -> None:
+        self.write(
+            "controls/flow.md",
+            "# Flow\n\n### Panel 1 — Entry\n\n"
+            "```mermaid\nflowchart TB\n  A --> B\n```\n\n"
+            "### Panel 2 — Storage\n\n"
+            "```mermaid\nflowchart TB\n  B2[Same boundary] --> C\n```\n",
+        )
+
+        errors = validator.validate(self.root).errors
+
+        self.assertEqual([], errors)
+
+    def test_mermaid_rejects_lr_group_over_seven_nodes(self) -> None:
+        self.write(
+            "controls/flow.md",
+            "# Flow\n\n```mermaid\nflowchart TB\n"
+            "  subgraph STAGE\n"
+            "    direction LR\n"
+            "    A[A] --> B[B] --> C[C] --> D[D] --> E[E] --> F[F] --> G[G] --> H[H]\n"
+            "  end\n```\n",
+        )
+
+        errors = validator.validate(self.root).errors
+
+        self.assertTrue(any("direction LR group with 8 nodes" in error for error in errors))
+
+    def test_mermaid_allows_lr_group_with_seven_nodes(self) -> None:
+        self.write(
+            "controls/flow.md",
+            "# Flow\n\n```mermaid\nflowchart TB\n"
+            "  subgraph STAGE\n"
+            "    direction LR\n"
+            "    A[A] --> B[B] --> C[C] --> D[D] --> E[E] --> F[F] --> G[G]\n"
+            "  end\n```\n",
+        )
+
+        self.assertEqual([], validator.validate(self.root).errors)
+
     def test_evidence_packet_requires_the_packet_contract(self) -> None:
         self.write_reviewer()
         self.write("evidence/packets/golden-path-observation.md", "# Packet\n")

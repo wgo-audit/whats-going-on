@@ -764,18 +764,20 @@ class SkillContractTests(unittest.TestCase):
         for label in ("Confirmed notation:", "Inferred notation:", "Unknown notation:"):
             self.assertIn(label, template)
 
-    def test_horizontal_diagrams_use_readable_staged_layouts(self) -> None:
+    def test_diagrams_use_width_first_grouped_layouts(self) -> None:
         workflow = (SKILL / "references/common/reviewer-audit.md").read_text(encoding="utf-8")
         template = (SKILL / "references/templates/detailed-artifact-templates.md").read_text(encoding="utf-8")
         quality = (SKILL / "references/common/artifact-quality-review.md").read_text(encoding="utf-8")
 
-        self.assertIn("compact `direction LR` stage subgraphs", workflow)
-        self.assertIn("Connect stage boundaries", workflow)
+        self.assertIn("Use `flowchart TB` as the outer layout", workflow)
         self.assertIn("never use a bare `flowchart LR`", workflow)
-        self.assertIn("flowchart TB", template)
-        self.assertIn("connect the stage boundaries", template)
+        self.assertIn("no more than seven\nnodes", workflow)
+        self.assertIn("named groups stacked by TB", workflow)
+        self.assertIn("split the view into vertical panels", workflow)
+        self.assertIn("shared diagram-layout rule", template)
+        self.assertIn("no more than seven nodes", quality)
         self.assertIn("viewport shrinking", quality)
-        self.assertIn("exact\ncross-stage node links", quality)
+        self.assertIn("exact edges cross several\ngroups or trust boundaries", quality)
 
     def test_detailed_reviews_default_to_useful_source_bounded_diagrams_and_quality_review(self) -> None:
         workflow = (SKILL / "references/common/reviewer-audit.md").read_text(encoding="utf-8")
