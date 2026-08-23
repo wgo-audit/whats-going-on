@@ -2,7 +2,7 @@
 id: cloud-security
 name: Cloud Security
 summary: Do the available cloud, IAM, network, deployment, and runtime controls enforce the intended boundaries?
-version: 0.1
+version: 0.2
 codegraph: optional
 depends_on:
   - architecture
@@ -59,15 +59,21 @@ CodeGraph or shared collectors.
 State material cloud, IAM, network, deployment, registry, and runtime controls;
 effective boundaries; evidence limits; and closure routes without claiming
 complete cloud posture, active compromise assessment, or recovery readiness.
+Normally private live-control evidence is neutral when it was not approved or
+expected at the decision stage.
 
 ## Escalation Conditions
 
 - Admin, service identity, public exposure, or runtime boundary evidence is
-  missing or contradictory on a critical environment.
+  contradictory, or was approved and expected but unavailable, on a critical
+  environment.
 - A deployment, registry, image, IaC, or secret-management path could bypass
   intended control transfer or environment separation.
 - Live or configuration evidence suggests public exposure, over-broad privilege,
   or unowned cloud resources.
+
+Do not escalate normally private cloud evidence merely because a public or
+source-only audit cannot establish control effectiveness; that limit is neutral.
 
 ## Cross-Reviewer Links
 

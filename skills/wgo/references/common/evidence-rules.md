@@ -31,6 +31,42 @@ not proof.
 6. Never store secret values, session tokens, private keys, credentials, or
    unnecessary PII. Use a redacted locator or classification.
 
+## Evidence Posture And Decision Calibration
+
+Classify each material statement by what the approved evidence establishes:
+
+- `verified strength`: affirmative evidence reduces a mandate concern;
+- `verified concern`: direct evidence establishes an adverse condition or
+  supported risk path;
+- `claim/evidence conflict`: an attributed claim conflicts with direct evidence;
+- `bounded inference`: evidence supports a limited conclusion with named
+  assumptions; or
+- `neutral unknown`: the approved evidence cannot establish the fact.
+
+Separately state its effect on the current mandate: changes the current
+decision, becomes a stakeholder/interview question, becomes post-decision or
+first-30-day verification, or has no current effect.
+
+Before treating unavailable evidence as adverse, test normal visibility. Ask
+whether the evidence is normally available at this decision stage, was approved
+and expected in scope, is contradicted by direct evidence or a specific incident,
+and would distinguish this subject from a comparable subject under the same
+evidence boundary. Evidence that is normally private is a neutral unknown unless
+one of those conditions supplies a specific contrary signal.
+
+A neutral unknown does not receive severity, negative decision weight, an open
+item, or an acceptance condition merely because its hypothetical failure would
+be serious. Keep it as a limitation or proportionate post-decision discovery.
+Promote it only when the current decision genuinely requires the proof, expected
+approved evidence was unavailable, or direct evidence makes the uncertainty a
+specific concern.
+
+For example, unavailable restore-test records are neutral first-month discovery
+in a public candidate assessment; they are a verification gap in an internal
+operational audit where those approved records were expected; and they are a
+decision dependency in vendor assurance when tested recovery is a stated buying
+criterion. The evidence fact can be identical while the decision effect differs.
+
 ## Portable Artifact Paths
 
 Every filesystem path written to an audit artifact must be portable and

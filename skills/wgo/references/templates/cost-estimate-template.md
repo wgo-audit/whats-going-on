@@ -13,6 +13,42 @@ request, message, event, and source filename. Never expose a provider-native
 identifier in either public cost artifact. Keep temporary manifests and
 independent pass files under `tmp_debug/wgo-cost/<audit-id>/`, outside the audit.
 
+## Canonical Public Receipt Schema
+
+Write `controls/cost-calculation.json` with this schema-version-1 structure.
+These field names and nesting are exact. Do not substitute alternate field names
+or move nested values to the top level. Additional aliased detail fields are
+allowed, but these contract fields are required.
+
+```json
+{
+  "schema_version": 1,
+  "coverage": "audit",
+  "status": "final",
+  "currency": "USD",
+  "pricing_basis": {},
+  "verification": {
+    "independent_passes": 2,
+    "normalized_match": true,
+    "calculation_issues": 0,
+    "pass_result_sha256": []
+  },
+  "rows": [],
+  "totals": {
+    "exact_cost_usd": "12.345"
+  },
+  "limitations": {
+    "provider_identifiers_persisted": false,
+    "items": []
+  }
+}
+```
+
+For `unreconciled`, set `totals.exact_cost_usd` to `null`, set
+`verification.normalized_match` to the observed Boolean result, and set
+`verification.calculation_issues` to the number of unresolved issues. Keep the
+detailed issue records in an additional aliased `issues` array.
+
 ```markdown
 # API-Equivalent Audit Cost Estimate
 

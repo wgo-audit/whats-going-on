@@ -467,6 +467,8 @@ validated exports, or pass files. Show phase/session/provider/model tokens and t
 recorded-cost basis. State that reasoning is separate and cache-write TTL is not
 reported. Publish a total only when all included messages reconcile and are
 priced. Display `$X.XX` while preserving exact decimals in the public receipt.
+Use the template's canonical schema-version-1 field names and nesting exactly;
+do not copy worker-result field names into the receipt contract.
 
 Always state that this replays OpenCode's API-equivalent estimate and is not a
 provider invoice. List export availability/validity, OpenCode version, provider

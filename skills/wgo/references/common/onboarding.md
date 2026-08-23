@@ -48,7 +48,8 @@ standard onboarding questions. Discover current reviewer packages and validate
 their metadata and dependencies. Assemble one complete proposed configuration:
 mode, active and baseline roots, baseline access, active audit platform/model,
 company/product, audiences, mandate and decision, concerns, harmful failure
-mode, detailed scope, cutoff, code repositories and refs,
+mode, decision stage, evidence normally available at that stage, detailed scope,
+cutoff, code repositories and refs,
 evidence/documentation sources, selected reviewer IDs and recorded versions,
 installed reviewer versions and paths, substitutions, dependency waves,
 material auditor answers, known unknowns, and success criteria.
@@ -123,6 +124,13 @@ Ask in this order:
 8. Ask which harmful failure mode the audit must avoid.
 9. Ask for the evidence cutoff.
 10. Ask for report audiences.
+
+From the mandate, decision, audiences, harmful failure mode, and approved
+sources, derive the decision stage and which evidence is normally available at
+that stage. Distinguish expected-public or approved internal evidence from
+normally private evidence. Ask one focused question only when materially
+different interpretations would change the audit; otherwise record the derived
+calibration in the proposed configuration and success criteria.
 
 Then discover core packages under this skill at
 `references/reviewers/*/reviewer.md` and external packages relative to the
@@ -215,6 +223,7 @@ controls/open-items.md
 Use the selected templates. `audit-brief.md` contains onboarding date, mode,
 active root, baseline and access boundary, active audit platform/model, catalog
 platform/model, reviewer-version comparison and acceptance, context, mandate,
+decision stage and normal evidence availability,
 cutoff, full-folder detailed standard, primary/supporting code repositories,
 evidence and documentation sources, automatic GitHub repository sources, each
 selected reviewer's ID/version/source/portable package locator, substitutions,

@@ -2,7 +2,7 @@
 id: compliance-assurance
 name: Compliance Assurance
 summary: For named regulatory or assurance baselines, which applicable requirements are evidenced, partial, unknown, or awaiting specialist validation?
-version: 0.1
+version: 0.2
 codegraph: none
 depends_on:
   - product-value
@@ -52,15 +52,21 @@ Record the named baseline, edition or effective version when available,
 approved control scope, authoritative source, evidence cutoff, mapped evidence,
 gaps, limitations, and closure routes. Distinguish technical evidence gaps from
 legal interpretation, auditor judgment, external attestation, and certification.
+Normally private specialist, contract, and live-control evidence is neutral when
+it was not approved or expected at the decision stage.
 
 ## Escalation Conditions
 
 - The mandate names compliance, certification, customer assurance, privacy, or
   C-SCRM requirements without an authoritative baseline or control scope.
 - A requirement depends on unavailable specialist validation or live-state
-  evidence that could materially change a go/no-go decision.
+  evidence that the current go/no-go decision requires or that was approved and
+  expected at this decision stage.
 - Evidence contradicts a public security, privacy, compliance, or supply-chain
   claim.
+
+Do not treat normally private assurance evidence as an adverse compliance
+finding merely because it is unavailable; map it as neutral and unassessed.
 
 ## Cross-Reviewer Links
 

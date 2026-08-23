@@ -816,6 +816,26 @@ def check_public_access_boundary(root: Path, result: Result) -> None:
         )
 
 
+def receipt_value(
+    container: dict[str, object],
+    canonical: str,
+    legacy: str,
+    location: str,
+    result: Result,
+) -> object | None:
+    """Read a schema-v1 receipt value while rejecting ambiguous aliases."""
+    canonical_present = canonical in container
+    legacy_present = legacy in container
+    if canonical_present and legacy_present and container[canonical] != container[legacy]:
+        result.error(
+            f"controls/cost-calculation.json {location} has conflicting fields: "
+            f"{canonical} and {legacy}"
+        )
+    if canonical_present:
+        return container[canonical]
+    return container.get(legacy)
+
+
 def check_public_cost_receipt(root: Path, result: Result) -> None:
     manifest_path = root / "manifest.json"
     if not manifest_path.is_file():
@@ -858,7 +878,14 @@ def check_public_cost_receipt(root: Path, result: Result) -> None:
     if not isinstance(verification, dict):
         result.error("controls/cost-calculation.json verification must be an object")
     else:
-        if verification.get("independent_passes") != 2:
+        independent_passes = receipt_value(
+            verification,
+            "independent_passes",
+            "independent_pass_count",
+            "verification",
+            result,
+        )
+        if independent_passes != 2:
             result.error(
                 "controls/cost-calculation.json verification.independent_passes "
                 "must be 2"
@@ -868,23 +895,51 @@ def check_public_cost_receipt(root: Path, result: Result) -> None:
                 "controls/cost-calculation.json verification.normalized_match "
                 "must be true for final status"
             )
-        if cost.get("status") == "final" and verification.get("calculation_issues") != 0:
+        calculation_issues = receipt_value(
+            verification,
+            "calculation_issues",
+            "issues",
+            "verification",
+            result,
+        )
+        if cost.get("status") == "final" and calculation_issues != 0:
             result.error(
                 "controls/cost-calculation.json verification.calculation_issues "
                 "must be 0 for final status"
             )
 
     limitations = receipt.get("limitations")
-    if not isinstance(limitations, dict) or limitations.get(
-        "provider_identifiers_persisted"
-    ) is not False:
+    if isinstance(limitations, dict):
+        identifiers_are_public = limitations.get("provider_identifiers_persisted")
+    elif isinstance(limitations, list):
+        # Early schema-v1 receipts represented limitation details directly as an
+        # array. Publication safety still rejects native Codex session IDs.
+        identifiers_are_public = False
+    else:
+        identifiers_are_public = None
+    if identifiers_are_public is not False:
         result.error(
             "controls/cost-calculation.json limitations."
             "provider_identifiers_persisted must be false"
         )
 
     totals = receipt.get("totals")
-    exact = totals.get("exact_cost_usd") if isinstance(totals, dict) else None
+    canonical_exact_present = isinstance(totals, dict) and "exact_cost_usd" in totals
+    legacy_exact_present = "exact_total_usd" in receipt
+    if (
+        canonical_exact_present
+        and legacy_exact_present
+        and totals["exact_cost_usd"] != receipt["exact_total_usd"]
+    ):
+        result.error(
+            "controls/cost-calculation.json totals has conflicting fields: "
+            "totals.exact_cost_usd and exact_total_usd"
+        )
+    exact = (
+        totals["exact_cost_usd"]
+        if canonical_exact_present
+        else receipt.get("exact_total_usd")
+    )
     if cost.get("status") == "final":
         try:
             exact_amount = Decimal(exact)

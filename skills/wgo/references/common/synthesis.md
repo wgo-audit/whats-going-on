@@ -35,6 +35,20 @@ and cross-reviewer consequences. Then create:
 - `technical-lead-notes.md` for traceable technical conclusions and safe
   evolution.
 
+Calibrate the bottom line to the brief's decision stage and normal evidence
+availability. A neutral unknown must not contribute negative weight, dilute
+affirmative evidence, become an acceptance condition, or enter the current
+decision backlog merely because its hypothetical failure would be serious.
+Apply the comparable-subject test and separate four routes: changes the current
+decision, becomes a stakeholder/interview question, becomes post-decision or
+first-30-day verification, or has no current effect.
+
+Before finalizing, challenge the conclusion in both directions: confirm that
+every adverse judgment rests on direct concern evidence rather than unavailable
+assurance, and that every positive judgment remains bounded to what affirmative
+evidence establishes. Do not create an optimism/pessimism score or balance by
+count.
+
 When multiple Security family reviewers are selected, present their reconciled
 conclusions together under the reader-facing security discussion while
 preserving each reviewer's ownership. Do not add a separate umbrella finding or
@@ -59,7 +73,8 @@ evidence establishes that timing.
 
 Promote a reviewer finding into a synthesis insight only when it changes a
 decision, priority, sequence, claim, or stop condition. Preserve the finding's
-severity, effort, and taxonomy when carrying it into synthesis or technical
+evidence posture and decision effect. Preserve severity, effort, and taxonomy
+for evidenced adverse findings when carrying them into synthesis or technical
 lead notes; do not collapse severity into open-item priority. Preserve all
 independent material insights; combine only those that change the same
 decision. Do not set a target number or promote a fact merely to fill one. In
@@ -73,6 +88,10 @@ Then separate the remaining material open items into `### Decisions Now`,
 open-item type. Omit an empty lane. Order items by dependency and consequence
 within that lane; do not compare P labels across lanes or create a second
 backlog.
+
+Keep neutral discovery outside those lanes. When the mandate requests an
+onboarding plan, route only proportionate, evidence-triggered topics to that
+plan and distinguish them from corrections and current decision dependencies.
 
 After the four audience reports are final, read
 `../templates/manifest-template.json` and create the initial `manifest.json`.

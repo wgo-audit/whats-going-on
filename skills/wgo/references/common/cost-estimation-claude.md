@@ -492,6 +492,8 @@ totals by phase, record set/session, model, tier, and geography; show the two
 cache-write TTLs; show exact rate components and a total only when all included
 requests reconcile and are priced. Display money as `$X.XX` while preserving
 exact decimals in the public receipt.
+Use the template's canonical schema-version-1 field names and nesting exactly;
+do not copy worker-result field names into the receipt contract.
 
 Always state that this is an Anthropic-API-equivalent estimate, not Claude Code
 subscription or provider billing. Include transcript retention/access,

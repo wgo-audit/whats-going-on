@@ -247,6 +247,78 @@ class ValidateAuditStructureTests(unittest.TestCase):
         errors = validator.validate(self.root, require_public=True).errors
         self.assertFalse(any("cost-calculation.json" in error for error in errors))
 
+    def test_publication_accepts_semantically_equivalent_v1_cost_receipt(self) -> None:
+        self.write("index.md")
+        self.write("controls/cost-estimate.md")
+        self.write_manifest()
+        manifest = json.loads((self.root / "manifest.json").read_text(encoding="utf-8"))
+        manifest["execution"]["costEstimate"] = {
+            "basis": "api-equivalent",
+            "coverage": "audit",
+            "status": "final",
+            "currency": "USD",
+            "totalUsd": 12.35,
+            "source": "controls/cost-estimate.md",
+        }
+        self.write("manifest.json", json.dumps(manifest))
+        receipt = {
+            "schema_version": 1,
+            "coverage": "audit",
+            "status": "final",
+            "currency": "USD",
+            "pricing_basis": {"id": "rate-card"},
+            "verification": {
+                "independent_pass_count": 2,
+                "normalized_match": True,
+                "issues": 0,
+            },
+            "rows": [],
+            "exact_total_usd": "12.345",
+            "limitations": [],
+            "issues": [],
+        }
+        self.write("controls/cost-calculation.json", json.dumps(receipt))
+
+        errors = validator.validate(self.root, require_public=True).errors
+
+        self.assertFalse(any("cost-calculation.json" in error for error in errors))
+
+    def test_publication_rejects_conflicting_cost_receipt_aliases(self) -> None:
+        self.write("index.md")
+        self.write("controls/cost-estimate.md")
+        self.write_manifest()
+        manifest = json.loads((self.root / "manifest.json").read_text(encoding="utf-8"))
+        manifest["execution"]["costEstimate"] = {
+            "basis": "api-equivalent",
+            "coverage": "audit",
+            "status": "final",
+            "currency": "USD",
+            "totalUsd": 12.35,
+            "source": "controls/cost-estimate.md",
+        }
+        self.write("manifest.json", json.dumps(manifest))
+        receipt = {
+            "schema_version": 1,
+            "coverage": "audit",
+            "status": "final",
+            "currency": "USD",
+            "pricing_basis": {"id": "rate-card"},
+            "verification": {
+                "independent_passes": 2,
+                "independent_pass_count": 1,
+                "normalized_match": True,
+                "calculation_issues": 0,
+            },
+            "rows": [],
+            "totals": {"exact_cost_usd": "12.345"},
+            "limitations": {"provider_identifiers_persisted": False},
+        }
+        self.write("controls/cost-calculation.json", json.dumps(receipt))
+
+        errors = validator.validate(self.root, require_public=True).errors
+
+        self.assertTrue(any("conflicting fields" in error for error in errors))
+
     def test_portable_artifact_locators_and_urls_are_allowed(self) -> None:
         self.write(
             "audit-brief.md",

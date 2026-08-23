@@ -20,6 +20,15 @@ Check whether each artifact:
    when any exist, without treating an evidence gap as a strength; and
 7. supports each finding's severity and effort classification from its evidenced
    consequence, correction boundary, and stated limitations.
+8. does not severity-rate a neutral unknown, treat expected-private evidence as
+   deficient, or turn a hypothetical worst case into current posture; and
+9. gives affirmative evidence its supported decision weight without requiring
+   equal counts of strengths and concerns.
+
+Apply the comparable-subject test: reject an adverse statement that would apply
+unchanged to any comparable subject under the same evidence boundary. Accept it
+only as a neutral limitation unless expected evidence was unavailable, direct
+evidence contradicts a claim, or a specific incident makes it decision-relevant.
 
 A decision-insight candidate must state the decision, causal relationship or
 conflict, consequence, and smallest next proof/action. Reject fact restatements,

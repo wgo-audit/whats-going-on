@@ -648,6 +648,8 @@ digest, pass count, normalized-match result, and pass-result digests to
 `cost-calculation.json`. Link that receipt from `cost-estimate.md`. For refreshed
 coverage, preserve the earlier public receipt and state that the readable
 estimate supersedes only its earlier version.
+Use the template's canonical schema-version-1 field names and nesting exactly;
+do not improvise aliases from the independent worker result fields.
 The token table must show phase, uncached input, cached input, output, and
 informational reasoning by session, model, service tier, and context band, plus
 phase subtotals.

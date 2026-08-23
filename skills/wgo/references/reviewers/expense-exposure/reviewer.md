@@ -2,7 +2,7 @@
 id: expense-exposure
 name: Expense Exposure
 summary: What actual or potential cash exposure comes from infrastructure, software, staffing, commitments, and failure modes?
-version: 0.2
+version: 0.3
 codegraph: none
 depends_on:
   - architecture
@@ -41,11 +41,17 @@ as a cost without billing evidence.
 ## Completion Criteria
 
 State evidenced spend/exposure, material unknowns, and selected artifact links.
+Normally private billing, contract, staffing, and utilization evidence is
+neutral when it was not approved or expected at the decision stage.
 
 ## Escalation Conditions
 
 - A renewal, quota, or billing owner could interrupt a material product surface.
-- Material cost cannot be bounded from approved evidence.
+- Material cost cannot be bounded even though the current decision requires the
+  bound or approved, normally available evidence should establish it.
+
+Do not infer adverse expense posture from normally private records being
+unavailable; keep that boundary neutral.
 
 ## Cross-Reviewer Links
 
