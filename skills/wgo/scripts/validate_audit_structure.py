@@ -108,6 +108,15 @@ ID_PATTERN = re.compile(r"(?:ARCH-DC|PROD-DC|E|OI|ADR|PDR|DGM)-\d{3}")
 ID_CANDIDATE_PATTERN = re.compile(
     r"(?<![A-Za-z0-9])(?:ARCH-DC|PROD-DC|E|OI|ADR|PDR|DGM)-[0-9#][A-Za-z0-9#]*"
 )
+MERMAID_BLOCK_PATTERN = re.compile(r"```mermaid\s*\n(.*?)```", re.DOTALL | re.IGNORECASE)
+MERMAID_HORIZONTAL_PATTERN = re.compile(r"(?m)^\s*(?:flowchart|graph)\s+LR\b", re.IGNORECASE)
+MERMAID_SUBGRAPH_START_PATTERN = re.compile(r"^\s*subgraph\b", re.IGNORECASE)
+MERMAID_SUBGRAPH_END_PATTERN = re.compile(r"^\s*end\s*$", re.IGNORECASE)
+MERMAID_DIRECTION_LR_PATTERN = re.compile(r"^\s*direction\s+LR\b", re.IGNORECASE)
+MERMAID_EDGE_ENDPOINT_PATTERN = re.compile(
+    r"(?:^|-->|\.->|==>)\s*([A-Za-z_][A-Za-z0-9_-]*)"
+)
+MAX_MERMAID_LR_GROUP_NODES = 7
 OPEN_ITEM_STATUSES = {
     "open",
     "verified-fixed",
@@ -1016,6 +1025,49 @@ def check_diagrams(root: Path, result: Result) -> None:
                 result.error(f"{path.relative_to(root)} missing diagram notation: {label}")
 
 
+def mermaid_lr_group_node_counts(block: str) -> list[int]:
+    groups: list[dict[str, object]] = []
+    counts: list[int] = []
+    for line in block.splitlines():
+        if MERMAID_SUBGRAPH_START_PATTERN.match(line):
+            groups.append({"direction_lr": False, "nodes": set()})
+            continue
+        if MERMAID_SUBGRAPH_END_PATTERN.match(line):
+            if groups:
+                group = groups.pop()
+                if group["direction_lr"]:
+                    counts.append(len(group["nodes"]))
+            continue
+        if not groups:
+            continue
+        if MERMAID_DIRECTION_LR_PATTERN.match(line):
+            groups[-1]["direction_lr"] = True
+            continue
+        without_labels = re.sub(r'"(?:\\.|[^"\\])*"|\|[^|]*\|', "", line).strip()
+        nodes = groups[-1]["nodes"]
+        assert isinstance(nodes, set)
+        nodes.update(MERMAID_EDGE_ENDPOINT_PATTERN.findall(without_labels))
+    return counts
+
+
+def check_mermaid_layouts(root: Path, result: Result) -> None:
+    for path in sorted(root.rglob("*.md")):
+        content = read_text(path, result)
+        for panel_number, block in enumerate(MERMAID_BLOCK_PATTERN.findall(content), 1):
+            if MERMAID_HORIZONTAL_PATTERN.search(block):
+                result.error(
+                    f"{path.relative_to(root)} Mermaid panel {panel_number} uses a bare "
+                    "left-to-right canvas; use a top-to-bottom panel or stacked panels"
+                )
+            for node_count in mermaid_lr_group_node_counts(block):
+                if node_count > MAX_MERMAID_LR_GROUP_NODES:
+                    result.error(
+                        f"{path.relative_to(root)} Mermaid panel {panel_number} has a "
+                        f"direction LR group with {node_count} nodes; the limit is "
+                        f"{MAX_MERMAID_LR_GROUP_NODES}"
+                    )
+
+
 def check_evidence_packets(root: Path, result: Result) -> None:
     packets = root / "evidence" / "packets"
     if not packets.is_dir():
@@ -1070,6 +1122,7 @@ def validate(
     check_decision_family(root, "architecture", "ADR", "architecture", result)
     check_decision_family(root, "product", "PDR", "product-value", result)
     check_diagrams(root, result)
+    check_mermaid_layouts(root, result)
     check_evidence_packets(root, result)
     check_operator_aids(root, require_operationalization, result)
     return result
