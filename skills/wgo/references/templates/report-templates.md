@@ -19,7 +19,11 @@ generated reports at synthesis when requested.
 # Executive Summary
 
 ## Mandate, Boundary, And Bottom Line
+State the decision stage, normally available evidence, and net conclusion from
+affirmative and adverse evidence. Expected-private unknowns are neutral.
 ## Current Product And Control Position
+Separate verified strengths, verified concerns, claim/evidence conflicts,
+bounded inferences, and neutral unknowns without balancing by count.
 ## Material Risks, Unknowns, And Decisions
 ### Decision-Useful Conclusions
 Include only when material evidence changes a decision, priority, sequence,
@@ -55,8 +59,9 @@ lane; do not present all P1 items as one queue.
 
 ## Current Technical Position
 ## Architecture, Operations, Quality, And Security Findings
-Preserve reviewer severity, effort, and taxonomy for material findings so
-technical readers can distinguish impact from fix size and framework mapping.
+Preserve evidence posture and decision effect. Preserve severity, effort, and
+taxonomy only for evidenced adverse findings so technical readers can
+distinguish current posture, uncertainty, impact, and fix size.
 ## Safe Evolution Priorities
 ## Traceability And Limits
 ```

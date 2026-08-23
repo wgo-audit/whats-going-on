@@ -14,21 +14,24 @@ State the audit question, detailed standard, cutoff, material evidence sources u
 
 State what was examined and only material gaps. Link an open item or source-access event when a future owner, authority, or proof is needed.
 
-## Key Findings
-
-| Finding | Severity | Effort | Evidence links | Confidence and limitation | Consequence | Taxonomy |
-|---|---|---|---|---|---|---|
-
-Severity is `Critical`, `High`, `Medium`, or `Low`, based on evidenced
-consequence. Effort is `S`, `M`, or `L`, based on the smallest responsible next
-proof or correction. Use `Taxonomy` only when a stable label such as CWE, ASVS,
-SLSA, OSPS, or project-defined control vocabulary directly fits; otherwise
-write `none`.
-
 ## Mandate-Relevant Strengths
 
 Include only evidence-supported strengths that reduce a stated mandate concern.
 Do not treat an unexamined area or missing evidence as a strength.
+
+## Key Findings
+
+| Finding | Evidence posture | Decision effect | Severity | Effort | Evidence links | Confidence and limitation | Consequence | Taxonomy |
+|---|---|---|---|---|---|---|---|---|
+
+Use exactly one evidence posture from the shared rules and state whether the row
+changes the current decision, becomes a stakeholder/interview question, becomes
+post-decision/first-30-day verification, or has no current effect. Severity is
+`Critical`, `High`, `Medium`, or `Low` only for an evidenced adverse condition;
+use `N/A` for a neutral unknown. Effort is `S`, `M`, or `L`, or `N/A` when no
+current move is warranted. Use `Taxonomy` only when a stable label such as CWE,
+ASVS, SLSA, OSPS, or project-defined control vocabulary directly fits;
+otherwise write `none`. Do not force equal counts of strengths and concerns.
 
 ### Decision Insights
 
@@ -45,8 +48,10 @@ Link each required or triggered output. Explain a required/triggered omission on
 
 State only questions that could change the result and their current route.
 For a question raised to the auditor, record an answer and its effect only when
-the answer is already available; otherwise state its route. Put proof-only needs
-under verification rather than presenting them as questions.
+the answer is already available; otherwise state its route. Put current-
+decision proof needs under verification rather than presenting them as questions.
+Route expected-private proof to proportionate post-decision discovery unless the
+current decision genuinely depends on it.
 
 ## Reconciliation
 

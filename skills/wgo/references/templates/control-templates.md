@@ -17,6 +17,7 @@ generated reports at synthesis when requested.
 | Company and product | |
 | Audience and business context | |
 | Mandate and decision enabled | |
+| Decision stage and normally available evidence | |
 | Detailed standard and cutoff | Detailed; |
 | Current-folder repository scope | Entire current project folder |
 | Primary code repository (source ID, URL/origin, ref, portable locator) | |
@@ -111,6 +112,10 @@ qualification may follow it. The definitions and post-cutoff boundary are in
 Use `decision-needed` for a decision now, `verification` for evidence needed,
 and `action` for an implementation correction. Use `risk` only when no
 responsible next move can yet be stated; do not duplicate a risk and its route.
+Do not create an open item for routine private discovery or a neutral unknown.
+Keep it in limitations or a proportionate post-decision plan unless expected
+approved evidence was unavailable, direct evidence creates a specific concern,
+or the current decision genuinely requires the proof.
 Priority orders items within their type, not as one global queue. Use P1 only
 when delay blocks safe operation, release, or transfer; P2 for material planned
 work; P3 for material but non-blocking work.

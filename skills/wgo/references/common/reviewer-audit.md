@@ -84,6 +84,13 @@ For a material gap, first inspect available evidence, then choose its route:
 - Use `decision-needed` without an auditor question when another authority must
   decide. Use `action` when the correction is already clear.
 
+First apply the shared normal-visibility test. Expected-private evidence that
+was not approved or available is a neutral unknown: keep it in limitations or a
+proportionate post-decision/first-30-day plan. Do not create a verification open
+item or acceptance condition unless the current decision requires that proof,
+the evidence was approved and expected, or direct evidence makes the unknown a
+specific concern.
+
 Do not complete a reviewer while a material topic has been silently skipped.
 
 When an examined source names a material document, system, or repository outside
@@ -99,16 +106,23 @@ workspace without explicit authorization.
 
 ## Decision Usefulness
 
-For every Key Findings row, assign severity, effort, and optional taxonomy from
-the evidence. Severity is consequence-based: `Critical` for exploitable
-security exposure, data-loss risk, or production-failure conditions; `High` for
-material risk likely in normal operation; `Medium` for meaningful contained or
-near-term-unlikely risk; and `Low` for minor cleanup or hardening. Effort is
-the smallest responsible next move: `S` for a local/single-owner proof or
-change, `M` for coordinated multi-file/process work, and `L` for broad
-architecture, governance, migration, or external-party work. Use taxonomy only
-when it is a direct fit, such as CWE, ASVS, SLSA, OSPS, or a project-defined
-control label; otherwise write `none`.
+For every Key Findings row, assign the shared evidence posture and decision
+effect. Severity for an evidenced adverse finding is consequence-based and
+constrained by supported likelihood, exposure, prerequisites, and occurrence:
+`Critical` for a realized, reproducible, or demonstrably exploitable path with
+critical impact; `High` for material risk supported as likely in normal
+operation; `Medium` for meaningful contained or near-term-unlikely risk; and
+`Low` for minor cleanup or hardening. A neutral unknown uses `N/A`; do not rate
+a hypothetical worst case as the subject's current severity. This is the
+consequence-based severity rule for evidenced concerns, not for evidence gaps.
+
+Effort is the smallest responsible next move: `S` for a local/single-owner
+proof or change, `M` for coordinated multi-file/process work, and `L` for broad
+architecture, governance, migration, or external-party work. Use `N/A` when no
+current move is warranted. This is the smallest credible corrective effort, not
+the size of every possible future assurance exercise. Use taxonomy only when it
+is a direct fit, such as CWE, ASVS, SLSA, OSPS, or a project-defined control
+label; otherwise write `none`.
 
 Derive zero or more decision insights from the reviewed evidence. An insight
 names the decision it changes, the causal relationship or conflict behind it,
@@ -118,20 +132,18 @@ Do not create an insight to fill a count. Combine facts that change the same
 decision; retain every independent material decision rather than imposing a
 maximum.
 
-Classify every report finding by consequence-based severity (`High`, `Medium`,
-or `Low`) and smallest credible corrective effort (`S`, `M`, or `L`). Use the
-confidence/limitation column to bound either classification. Severity is impact,
-effort is size, and open-item priority remains urgency within its next-move lane.
-`High` can materially block or harm the mandate outcome; `Medium` materially
-degrades it; `Low` is bounded and non-blocking. `S` is localized, `M` crosses
-components or needs coordinated validation, and `L` spans major surfaces or owners.
+Use the confidence/limitation column to bound classifications. Severity is the
+supported adverse posture, effort is the smallest next move, and open-item
+priority remains urgency within its next-move lane. Never use severity to encode
+uncertainty or lack of access.
 
 For a material open item, use its existing `Type` as the next-move lane:
 `decision-needed` means decision now, `verification` means evidence needed, and
 `action` means implementation correction. Use `risk` only when no responsible
 next move can yet be stated. Priority orders work within its lane, not across
 lanes: assign P1 only when delay blocks safe operation, release, or transfer;
-do not elevate an item merely because it is material.
+do not elevate an item merely because it is material. Routine private discovery
+stays outside `controls/open-items.md` and is not assigned P1–P3.
 
 ## Reviewer And Collector Boundaries
 

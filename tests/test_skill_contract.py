@@ -22,8 +22,10 @@ EXPECTED_REVIEWERS = {
 EXPECTED_REVIEWER_VERSIONS = {
     **{reviewer_id: "0.2" for reviewer_id in EXPECTED_REVIEWERS},
     "application-security": "0.1",
-    "cloud-security": "0.1",
-    "compliance-assurance": "0.1",
+    "business-continuity": "0.3",
+    "cloud-security": "0.2",
+    "compliance-assurance": "0.2",
+    "expense-exposure": "0.3",
     "security-privacy": "0.3",
 }
 
@@ -450,6 +452,22 @@ class SkillContractTests(unittest.TestCase):
             operationalization,
         )
         self.assertIn("cost-manifest-operationalized.json", cost)
+        self.assertIn("cost-manifest-repair-N.json", cost)
+        self.assertIn("tmp_debug/wgo-cost/<audit-id>/cost-manifest.json", cost)
+        self.assertIn("controls/cost-calculation.json", cost)
+        self.assertIn("deterministic audit-local aliases", cost)
+        self.assertIn("Never expose a provider-native\nidentifier", cost_template)
+        for field in (
+            '"independent_passes": 2',
+            '"calculation_issues": 0',
+            '"provider_identifiers_persisted": false',
+            '"exact_cost_usd": "12.345"',
+        ):
+            self.assertIn(field, cost_template)
+        self.assertIn("Do not substitute alternate field names", cost_template)
+        self.assertIn("neutral system temporary directory", cost)
+        self.assertIn("current lifecycle key is `turn_id`", cost)
+        self.assertIn("versioned\nrepair manifest", cost_command)
         self.assertIn('"excluded": ["cost-estimation"]', cost)
         self.assertIn("phase subtotals", cost)
         self.assertIn("cost-estimate-template.md", cost)
@@ -501,10 +519,16 @@ class SkillContractTests(unittest.TestCase):
         self.assertEqual(10, descendants["ses-child"]["lifecycle"]["terminal"]["line_number"])
         self.assertEqual(11, descendants["ses-nested"]["lifecycle"]["start"]["line_number"])
         self.assertEqual(15, descendants["ses-nested"]["lifecycle"]["terminal"]["line_number"])
+        self.assertEqual("turn_aborted", descendants["ses-nested"]["lifecycle"]["terminal"]["event"])
         child_first = json.loads(
             (fixture / "child.jsonl").read_text(encoding="utf-8").splitlines()[0]
         )
-        self.assertEqual("ses-root", child_first["payload"]["id"])
+        self.assertEqual("ses-child", child_first["payload"]["id"])
+        self.assertEqual("ses-root", child_first["payload"]["session_id"])
+        self.assertEqual(1, descendants["ses-child"]["session_meta"]["line_number"])
+        self.assertEqual(1, descendants["ses-nested"]["session_meta"]["line_number"])
+        self.assertEqual("turn-child-review", descendants["ses-child"]["lifecycle"]["turn_id"])
+        self.assertNotIn("task_id", descendants["ses-child"]["lifecycle"])
         self.assertEqual(
             "ses-child", descendants["ses-child"]["session_meta"]["session_id"]
         )
@@ -692,6 +716,8 @@ class SkillContractTests(unittest.TestCase):
         self.assertIn("`/wgo-upload [YYYYMMDD]`", command)
         self.assertIn("The date is optional; when omitted", command)
         self.assertIn("public-only", workflow)
+        self.assertIn("publication\n   warning, not a blocking validation error", workflow)
+        self.assertIn("separately ask the auditor to\nacknowledge", workflow)
         self.assertIn("portable artifact-path", workflow)
         self.assertIn("Do not call or recreate", workflow)
         self.assertIn("agent's native cross-platform filesystem operations", workflow)
@@ -704,8 +730,11 @@ class SkillContractTests(unittest.TestCase):
         self.assertIn("never modify its manifest", workflow)
         self.assertIn("When the date is omitted, resolve exactly the newest dated", workflow)
         self.assertIn("files named exactly `.DS_Store`", workflow)
+        self.assertIn("`--require-final --require-public`", workflow)
+        self.assertIn("`controls/cost-calculation.json`", workflow)
         self.assertIn("That filename is the sole\npackaging exclusion", workflow)
         self.assertIn("every other\nsource file exists at the same relative path", workflow)
+        self.assertIn("reject\nprovider session identifiers anywhere", command)
         for clone_option in (
             "--depth 1",
             "--filter=blob:none",
@@ -821,6 +850,61 @@ class SkillContractTests(unittest.TestCase):
         self.assertIn("### Decision Insights", reviewer_template)
         self.assertIn("### Decision-Useful Conclusions", synthesis_templates)
 
+    def test_unknowns_are_neutral_and_decision_calibrated(self) -> None:
+        onboarding = (SKILL / "references/common/onboarding.md").read_text(encoding="utf-8")
+        evidence = (SKILL / "references/common/evidence-rules.md").read_text(encoding="utf-8")
+        reviewer = (SKILL / "references/common/reviewer-audit.md").read_text(encoding="utf-8")
+        quality = (SKILL / "references/common/artifact-quality-review.md").read_text(encoding="utf-8")
+        synthesis = (SKILL / "references/common/synthesis.md").read_text(encoding="utf-8")
+        controls = (SKILL / "references/templates/control-templates.md").read_text(encoding="utf-8")
+        reports = (SKILL / "references/templates/reviewer-report-template.md").read_text(encoding="utf-8")
+
+        normalized_onboarding = " ".join(onboarding.split())
+        normalized_evidence = " ".join(evidence.split())
+        normalized_reviewer = " ".join(reviewer.split())
+        normalized_quality = " ".join(quality.split())
+        normalized_synthesis = " ".join(synthesis.split())
+        normalized_controls = " ".join(controls.split())
+
+        self.assertIn("decision stage", normalized_onboarding)
+        self.assertIn("normally available at that stage", normalized_onboarding)
+        for posture in (
+            "verified strength",
+            "verified concern",
+            "claim/evidence conflict",
+            "bounded inference",
+            "neutral unknown",
+        ):
+            self.assertIn(posture, normalized_evidence)
+        self.assertIn("comparable subject under the same evidence boundary", normalized_evidence)
+        self.assertIn("does not receive severity", normalized_evidence)
+        for context in (
+            "public candidate assessment",
+            "internal operational audit",
+            "vendor assurance",
+        ):
+            self.assertIn(context, normalized_evidence)
+        self.assertIn("first-30-day", normalized_reviewer)
+        self.assertIn("`N/A`", normalized_reviewer)
+        self.assertIn("hypothetical worst case", normalized_reviewer)
+        self.assertIn("routine private discovery", normalized_controls)
+        self.assertIn("Decision stage and normally available evidence", controls)
+        self.assertIn("Evidence posture", reports)
+        self.assertIn("Decision effect", reports)
+        self.assertIn("expected-private evidence", normalized_quality)
+        self.assertIn("must not contribute negative weight", normalized_synthesis)
+        self.assertIn("current decision", normalized_synthesis)
+
+        for reviewer_id in (
+            "business-continuity",
+            "cloud-security",
+            "compliance-assurance",
+            "expense-exposure",
+        ):
+            card = reviewer_card(reviewer_id).read_text(encoding="utf-8")
+            self.assertIn("normally private", card)
+            self.assertIn("neutral", card)
+
     def test_open_items_are_prioritized_within_their_next_move(self) -> None:
         reviewer = (SKILL / "references/common/reviewer-audit.md").read_text(encoding="utf-8")
         synthesis = (SKILL / "references/common/synthesis.md").read_text(encoding="utf-8")
@@ -835,12 +919,12 @@ class SkillContractTests(unittest.TestCase):
 
         self.assertIn("Type` as the next-move lane", reviewer)
         self.assertIn("Priority orders work within its lane", reviewer)
-        self.assertIn("| Finding | Severity | Effort | Evidence links | Confidence and limitation | Consequence | Taxonomy |", reports)
-        self.assertIn("Severity is `Critical`, `High`, `Medium`, or `Low`", reports)
+        self.assertIn("| Finding | Evidence posture | Decision effect | Severity | Effort | Evidence links | Confidence and limitation | Consequence | Taxonomy |", reports)
+        self.assertIn("Severity is `Critical`, `High`, `Medium`, or `Low`", normalized_reports)
         self.assertIn("Effort is `S`, `M`, or `L`", reports)
         self.assertIn("CWE, ASVS, SLSA, OSPS", normalized_reports)
         self.assertIn("For every Key Findings row", normalized_reviewer)
-        self.assertIn("Severity is consequence-based", normalized_reviewer)
+        self.assertIn("Severity for an evidenced adverse finding is consequence-based", normalized_reviewer)
         self.assertIn("Effort is the smallest responsible next move", normalized_reviewer)
         self.assertIn("Use taxonomy only when it is a direct fit", normalized_reviewer)
         self.assertIn("severity, effort, and taxonomy", normalized_synthesis)
@@ -849,7 +933,10 @@ class SkillContractTests(unittest.TestCase):
         self.assertIn("### Evidence Needed", synthesis)
         self.assertIn("### Implementation Corrections", synthesis)
         self.assertIn("Priority orders items within their type", controls)
-        self.assertIn("Preserve reviewer severity, effort, and taxonomy", templates)
+        self.assertIn(
+            "Preserve severity, effort, and taxonomy only for evidenced adverse findings",
+            " ".join(templates.split()),
+        )
         self.assertIn("do not present all P1 items as one queue", templates)
 
     def test_same_root_resume_preserves_open_item_and_decision_ids(self) -> None:
@@ -1056,13 +1143,13 @@ class SkillContractTests(unittest.TestCase):
             REVIEWERS / "security-privacy/workers/supply-chain-and-tooling.md"
         ).read_text(encoding="utf-8")
 
-        self.assertIn("| Finding | Severity | Effort | Evidence links", reports)
+        self.assertIn("| Finding | Evidence posture | Decision effect | Severity | Effort | Evidence links", reports)
         for phrase in (
             "consequence-based severity",
             "smallest credible corrective effort",
             "open-item priority remains urgency",
         ):
-            self.assertIn(phrase, workflow)
+            self.assertIn(phrase, " ".join(workflow.split()))
         self.assertIn("severity and effort classification", quality)
 
         for state in ("`measured`", "`declined`", "`blocked`"):

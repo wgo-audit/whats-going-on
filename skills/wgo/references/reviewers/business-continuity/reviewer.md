@@ -2,7 +2,7 @@
 id: business-continuity
 name: Business Continuity
 summary: Can the company demo, deploy, operate, recover, and transfer control if a person, vendor, account, or environment disappears?
-version: 0.2
+version: 0.3
 codegraph: optional
 depends_on:
   - architecture
@@ -54,11 +54,18 @@ writes artifacts; collectors never call CodeGraph or shared collectors.
 
 State the continuity/control position, evidence boundary, material gaps, and
 selected artifact links. Label all unobserved recovery and ownership facts.
+Normally private operational evidence is neutral when it was not approved or
+expected at the decision stage.
 
 ## Escalation Conditions
 
-- Control of a critical account, environment, vendor, or recovery path is unknown.
+- Control of a critical account, environment, vendor, or recovery path is
+  unknown and the proof was approved and expected, the current decision requires
+  it, or direct evidence makes the unknown a specific concern.
 - A demo or customer-critical service has no bounded interruption route.
+
+Do not escalate normally private recovery, ownership, or live-operation evidence
+merely because it is unavailable; route neutral discovery proportionately.
 
 ## Cross-Reviewer Links
 
